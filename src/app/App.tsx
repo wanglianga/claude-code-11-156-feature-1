@@ -4,6 +4,7 @@ import { Inspector } from './Inspector';
 import { StepPanel } from './StepPanel';
 import { HistoryPanel } from './HistoryPanel';
 import { BenchmarkPanel } from './BenchmarkPanel';
+import { ColorLabPanel } from './color/ColorLabPanel';
 import { useLab } from './useLab';
 import { EXAMPLES } from '../core/examples';
 
@@ -11,7 +12,7 @@ export default function App() {
   const lab = useLab();
   const [connectMode, setConnectMode] = useState(false);
   const [publishMsg, setPublishMsg] = useState<string[] | null>(null);
-  const [tab, setTab] = useState<'run' | 'bench'>('run');
+  const [tab, setTab] = useState<'run' | 'bench' | 'color'>('run');
 
   const enabledIds = useMemo(() => {
     const set = new Set<string>();
@@ -95,7 +96,8 @@ export default function App() {
       )}
 
       <div className="tabs">
-        <button className={`tab ${tab === 'run' ? 'active' : ''}`} onClick={() => setTab('run')}>运行台</button>
+        <button className={`tab ${tab === 'run' ? 'active' : ''}`} onClick={() => setTab('run')}>运行台（加权标记网）</button>
+        <button className={`tab ${tab === 'color' ? 'active' : ''}`} onClick={() => setTab('color')}>彩色标记网绑定</button>
         <button className={`tab ${tab === 'bench' ? 'active' : ''}`} onClick={() => setTab('bench')}>执行器基准</button>
       </div>
 
@@ -121,6 +123,10 @@ export default function App() {
             <StepPanel lab={lab} />
             <HistoryPanel lab={lab} />
           </aside>
+        </div>
+      ) : tab === 'color' ? (
+        <div className="color-area">
+          <ColorLabPanel />
         </div>
       ) : (
         <div className="bench-area">
