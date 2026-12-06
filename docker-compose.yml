@@ -1,0 +1,10 @@
+services:
+  wmn-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: weighted-marking-net-lab:latest
+    container_name: wmn-lab
+    ports:
+      - "8080:80"
+    restart: unless-stopped
